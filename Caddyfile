@@ -1,0 +1,14 @@
+ivfproject.org {
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Rate-Limit-IP {http.request.remote.host}
+		# Next can stop reading a large request after 64 KiB. A fresh loopback
+		# connection keeps the next request from waiting on the rejected body.
+		transport http {
+			keepalive off
+		}
+	}
+}
+
+www.ivfproject.org {
+	redir https://ivfproject.org{uri} permanent
+}
