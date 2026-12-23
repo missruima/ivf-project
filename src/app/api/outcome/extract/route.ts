@@ -1,10 +1,8 @@
-import Anthropic from '@anthropic-ai/sdk';
+import { streamFlash } from '@/lib/flash';
 import { OUTCOME_SYSTEM_PROMPT } from '@/lib/prompts/outcome-system';
 import { isRateLimited, getClientId, RATE_LIMITS } from '@/lib/rate-limit';
 import { checkTopicRelevance } from '@/lib/topic-guard';
 import { EXTRACTION_LIMITS, readBoundedJson, validateChatPayload } from '@/lib/request-validation';
-
-const anthropic = new Anthropic();
 
 export async function POST(request: Request) {
   const clientId = getClientId(request, 'outcomeExtract');
@@ -38,17 +36,12 @@ export async function POST(request: Request) {
   const stream = new ReadableStream({
     async start(controller) {
       try {
-        const anthropicStream = anthropic.messages.stream({
-          model: 'claude-haiku-4-5-20251001',
-          max_tokens: 1000,
-          system: OUTCOME_SYSTEM_PROMPT,
-          messages: body.messages.map((m) => ({
-            role: m.role,
-            content: m.content,
-          })),
-        }, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(45000)]) });
+        const response = streamFlash(
+          OUTCOME_SYSTEM_PROMPT, body.messages, 1000,
+          AbortSignal.any([request.signal, AbortSignal.timeout(45000)]),
+        );
 
-        for await (const event of anthropicStream) {
+        for await (const event of response) {
           if (
             event.type === 'content_block_delta' &&
             event.delta.type === 'text_delta'

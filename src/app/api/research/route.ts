@@ -1,4 +1,4 @@
-import Anthropic from '@anthropic-ai/sdk';
+import { streamFlash } from '@/lib/flash';
 import { searchAndFetchArticles } from '@/lib/services/pubmed';
 import { getResearchSystemPrompt } from '@/lib/prompts/research-system';
 import { getCommunityDataContext } from '@/lib/services/community-stats-context';
@@ -6,8 +6,6 @@ import { isRateLimited, getClientId, RATE_LIMITS } from '@/lib/rate-limit';
 import { checkTopicRelevance } from '@/lib/topic-guard';
 import type { PubMedCitation } from '@/types/chat';
 import { readBoundedJson, RESEARCH_LIMITS, validateChatPayload } from '@/lib/request-validation';
-
-const anthropic = new Anthropic();
 
 const SSE_HEADERS = {
   'Content-Type': 'text/event-stream',
@@ -75,22 +73,16 @@ export async function POST(request: Request) {
 
   const systemPrompt = getResearchSystemPrompt(pubmedContext, communityContext);
 
-  // Stream Claude response
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
       try {
-        const anthropicStream = anthropic.messages.stream({
-          model: 'claude-haiku-4-5-20251001',
-          max_tokens: 2000,
-          system: systemPrompt,
-          messages: body.messages.map((m) => ({
-            role: m.role,
-            content: m.content,
-          })),
-        }, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(60000)]) });
+        const response = streamFlash(
+          systemPrompt, body.messages, 2000,
+          AbortSignal.any([request.signal, AbortSignal.timeout(60000)]),
+        );
 
-        for await (const event of anthropicStream) {
+        for await (const event of response) {
           if (
             event.type === 'content_block_delta' &&
             event.delta.type === 'text_delta'

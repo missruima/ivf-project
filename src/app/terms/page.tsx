@@ -19,7 +19,7 @@ export default function TermsPage() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
       <h1 className="text-2xl font-semibold text-center mb-2">Terms of Use</h1>
       <p className="text-center text-muted-foreground text-sm mb-8">
-        Last updated: October 2026
+        Last updated: December 2026
       </p>
 
       <div className="space-y-6">
@@ -112,7 +112,7 @@ export default function TermsPage() {
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground space-y-2">
             <p>
-              This site uses AI (Claude by Anthropic) to power chat features
+              This site uses DeepSeek Flash for chat features
               including research explanations, protocol extraction, and outcome
               recording. AI-generated content may be inaccurate, incomplete, or
               out of date.

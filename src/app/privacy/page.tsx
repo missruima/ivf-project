@@ -62,10 +62,10 @@ export default function PrivacyPage() {
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground space-y-2">
             <p>
-              The IVF Explorer and protocol submission features are powered by
-              Claude, Anthropic&apos;s AI assistant. Your chat messages are sent
-              to Anthropic&apos;s API for processing. Anthropic&apos;s standard
-              API data handling policies apply.
+              We send your chat messages to DeepSeek to answer research questions
+              and extract details about treatment and outcomes. If you load a
+              previous cycle to share another protocol, we also send selected
+              details from that cycle to DeepSeek.
             </p>
             <p>
               Research questions are also sent to PubMed to locate papers. We do

@@ -1,6 +1,6 @@
 /**
  * Lightweight topic relevance filter.
- * Catches obviously off-topic messages BEFORE they reach the Anthropic API.
+ * Catches obviously off-topic messages BEFORE they reach the DeepSeek API.
  * This is intentionally generous — borderline queries get through and
  * the system prompt handles the rest. We only block clear abuse.
  */

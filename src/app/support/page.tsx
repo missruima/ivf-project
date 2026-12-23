@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const MONTHLY_COSTS = [
   { item: 'Server hosting', cost: '$12', note: 'VPS with persistent storage for the database' },
   { item: 'Domain (ivfproject.org)', cost: '$1', note: '~$12/year' },
-  { item: 'AI chat (Claude API)', cost: '$20–150', note: 'Scales with usage — this is the biggest variable' },
+  { item: 'AI chat (DeepSeek Flash)', cost: 'Varies', note: 'Depends on the number and length of conversations' },
   { item: 'PubMed research API', cost: 'Free', note: 'Public NCBI API' },
 ];
 
@@ -43,7 +43,7 @@ export default function SupportPage() {
               Donate to keep IVF Project free
             </h2>
             <p className="text-sm text-muted-foreground">
-              Any amount helps. Even $5 covers roughly 50–150 chat conversations.
+              Donations help pay for hosting and chat.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button asChild size="lg">
@@ -123,13 +123,11 @@ export default function SupportPage() {
               ))}
             </div>
             <div className="mt-4 pt-4 border-t border-border/50 flex items-center justify-between">
-              <p className="text-sm font-medium text-foreground">Estimated monthly total</p>
-              <span className="text-sm font-mono font-semibold text-primary">$35–165</span>
+              <p className="text-sm font-medium text-foreground">Estimated monthly hosting and domain costs</p>
+              <span className="text-sm font-mono font-semibold text-primary">$13</span>
             </div>
             <p className="text-[10px] text-muted-foreground mt-2">
-              The AI chat cost scales with how many people use the site. More
-              users = more conversations = higher API bills. Everything else is
-              fixed.
+              Chat usage adds to that total each month.
             </p>
           </CardContent>
         </Card>

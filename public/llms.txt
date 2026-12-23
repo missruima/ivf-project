@@ -37,7 +37,7 @@ Users return with their passphrase to add outcomes (eggs retrieved, mature, fert
 ## Technology
 - Built with Next.js and TypeScript
 - Research powered by PubMed E-utilities API (free, public)
-- Chat messages are processed by Claude (Anthropic); research queries are also sent to PubMed
+- DeepSeek processes chat messages and any prior cycle details included in a chat. Research queries also go to PubMed.
 - Data stored in SQLite with WAL mode
 - Hosted on a single VPS — no cloud dependencies
 

@@ -94,7 +94,7 @@ export default function AboutPage() {
             <ul className="list-disc list-inside space-y-1">
               <li>Built with Next.js and TypeScript</li>
               <li>Research powered by PubMed E-utilities (free, public API)</li>
-              <li>Chat powered by Claude (Anthropic)</li>
+              <li>Chat uses DeepSeek Flash</li>
               <li>Data stored in SQLite — simple, no cloud dependencies</li>
               <li>No analytics, no tracking, no cookies</li>
             </ul>

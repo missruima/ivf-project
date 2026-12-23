@@ -2,7 +2,7 @@ import { EXTRACTION_SYSTEM_PROMPT } from './extraction-system';
 
 /**
  * Build a system prompt for returning users submitting a new cycle.
- * Includes their previous protocol as context so Claude can ask "what changed?"
+ * Includes their previous protocol as context so the assistant can ask "what changed?"
  */
 export function buildReturningUserPrompt(previousProtocol: Record<string, unknown>): string {
   const prevJSON = JSON.stringify(previousProtocol, null, 2);

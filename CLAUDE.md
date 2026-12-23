@@ -18,7 +18,7 @@ Next.js application providing IVF-related information and tools with an interact
 - `/public` - Static assets
 
 ## Key Notes for Claude
-- Uses Claude API (@anthropic-ai/sdk) for AI features
+- Chat uses DeepSeek Flash directly with DEEPSEEK_API_KEY. The Messages SDK handles streaming.
 - SQLite database with bcryptjs for secure password handling
 - Markdown rendering with react-markdown and remark-gfm
 - Spreadsheet support via xlsx library

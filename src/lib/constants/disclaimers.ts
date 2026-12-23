@@ -17,7 +17,7 @@ export const DISCLAIMERS = {
 
   privacy: 'IVF Project does not ask for names or email addresses and does not persist IP addresses, but it stores sensitive, self-reported fertility data under a passphrase. Records are pseudonymous, not guaranteed anonymous.',
 
-  apiDisclosure: 'To power the chat features, your messages are sent to Anthropic\'s Claude AI. Anthropic\'s API data handling policies apply. No personally identifiable information should be included in your messages.',
+  apiDisclosure: 'DeepSeek processes your messages and any prior cycle details included in this chat. Leave out names and contact details.',
 } as const;
 
 export const MIN_GROUP_SIZE = 5;
